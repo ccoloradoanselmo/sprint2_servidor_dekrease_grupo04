@@ -1,0 +1,492 @@
+/* ---------- 1. Paleta oficial (según guía) ---------- */
+:root {
+    /* Colores base de la guía */
+    --verde-petroleo: #142E2C;   /* Fondo principal        */
+    --verde-apagado:  #365653;   /* Botones 2º / paneles   */
+    --burdeos:        #842E35;   /* Acciones principales   */
+    --ocre:           #D5A34B;   /* Elementos destacados   */
+    --crema:          #EDE0BB;   /* Textos y títulos       */
+    --marron-madera:  #845638;   /* Bordes y decoración    */
+
+    /* Derivados para estados y profundidad */
+    --panel:          #1a3d39;
+    --panel-alto:     #204a45;
+    --ocre-claro:     #e8c06b;
+    --burdeos-claro:  #a83a45;
+    --borde:          #4a6f6b;
+    --sombra:         0 4px 14px rgba(0, 0, 0, .35);
+    --sombra-pixel:   4px 4px 0 rgba(0, 0, 0, .45);
+    --radio:          4px;
+
+    /* Tipografía oficial */
+    --fuente-pixel:   "Pixelify Sans", "Courier New", monospace;
+    --fuente-texto:   "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* ---------- 2. Reset suave ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- 3. Base ---------- */
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+    background:
+        radial-gradient(circle at top, #1b3a36 0%, var(--verde-petroleo) 55%) fixed;
+    color: var(--crema);
+    font: 1rem/1.6 var(--fuente-texto);
+    overflow-wrap: anywhere;
+    min-height: 100vh;
+    /* Textura sutil de "scanlines" retro */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,.015) 0px,
+            rgba(255,255,255,.015) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(circle at top, #1b3a36 0%, var(--verde-petroleo) 55%);
+}
+
+/* ---------- 4. Títulos (Pixelify Sans + ocre) ---------- */
+h1, h2, h3, h4 {
+    color: var(--ocre);
+    font-family: var(--fuente-pixel);
+    line-height: 1.2;
+    letter-spacing: .8px;
+}
+
+h1 {
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ocre);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+}
+
+h2 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .45);
+}
+
+h3 { font-size: 1.1rem; }
+
+/* ---------- 5. Texto y enlaces ---------- */
+p { margin: 0 0 10px; }
+
+a {
+    color: var(--ocre);
+    text-decoration: none;
+    transition: color .15s ease;
+}
+a:hover { color: var(--ocre-claro); text-decoration: underline; }
+
+/* ---------- 6. Barra de navegación (ejemplo de uso) ---------- */
+/* Uso: <nav class="nav"><a class="boton">...</a></nav> */
+nav,
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 24px;
+    padding: 10px 14px;
+    background: var(--verde-apagado);
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-pixel);
+}
+
+nav a,
+.nav a {
+    color: var(--crema);
+    font-family: var(--fuente-pixel);
+    padding: 6px 10px;
+    border-radius: 3px;
+    transition: background .15s ease, color .15s ease;
+}
+nav a:hover,
+.nav a:hover {
+    background: var(--ocre);
+    color: var(--verde-petroleo);
+    text-decoration: none;
+}
+
+/* ---------- 7. Formularios y fichas del listado ---------- */
+form,
+body > div {
+    margin: 18px 0;
+    padding: 18px 20px;
+    background: var(--panel);
+    border-left: 4px solid var(--ocre);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: background .2s ease, transform .2s ease;
+}
+
+body > div:hover {
+    background: var(--panel-alto);
+    transform: translateY(-1px);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--crema);
+    font-family: var(--fuente-pixel);
+    letter-spacing: .5px;
+}
+
+/* ---------- 8. Campos de texto ---------- */
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--crema);
+    color: var(--verde-petroleo);
+    border: 2px solid var(--marron-madera);
+    border-radius: 3px;
+    font: inherit;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--ocre);
+    box-shadow: 0 0 0 3px rgba(213, 163, 75, .35);
+}
+
+input[type="file"] {
+    max-width: 100%;
+    color: var(--crema);
+}
+
+/* ---------- 9. Botones (estilo pixel) ---------- */
+button,
+input[type="submit"],
+.boton {
+    display: inline-block;
+    margin: 4px 6px 4px 0;
+    padding: 8px 16px;
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    background: var(--verde-apagado);
+    color: var(--crema);
+    font-family: var(--fuente-pixel);
+    font-size: .95rem;
+    letter-spacing: .5px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--sombra-pixel);
+    transition: background .15s ease, border-color .15s ease,
+                transform .1s ease, color .15s ease, box-shadow .1s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.boton:hover {
+    background: var(--borde);
+    border-color: var(--ocre);
+    color: #fff;
+    text-decoration: none;
+}
+
+button:active,
+.boton:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, .45);
+}
+
+/* Acción destacada (ocre) */
+.btn-primario {
+    background: var(--ocre);
+    border-color: var(--marron-madera);
+    color: var(--verde-petroleo);
+    font-weight: 700;
+}
+.btn-primario:hover {
+    background: var(--ocre-claro);
+    color: var(--verde-petroleo);
+}
+
+/* Acción de borrado (burdeos, según guía = acciones principales) */
+.btn-eliminar {
+    background: var(--burdeos);
+    border-color: #b26c72;
+    color: #fff;
+}
+.btn-eliminar:hover {
+    background: var(--burdeos-claro);
+    border-color: var(--burdeos-claro);
+}
+
+/* ---------- 10. Miniaturas de los problemas ---------- */
+img {
+    width: 140px;
+    height: 100px;
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 4px;
+    margin: 4px 6px 4px 0;
+    background: var(--verde-petroleo);
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    vertical-align: middle;
+    image-rendering: pixelated; /* Coherencia con pixel art */
+    transition: transform .15s ease, border-color .15s ease;
+}
+img:hover {
+    border-color: var(--ocre);
+    transform: scale(1.03);
+}
+
+/* ---------- 11. Imagen incrustada en texto (figura) ---------- */
+/* Uso: <figure class="figura"><img ...><figcaption>...</figcaption></figure> */
+.figura {
+    display: block;
+    margin: 20px 0;
+    padding: 12px;
+    background: var(--panel);
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+.figura img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 8px;
+    border: none;
+    background: transparent;
+}
+.figura figcaption {
+    color: var(--crema);
+    font-size: .9rem;
+    font-style: italic;
+    opacity: .85;
+}
+
+/* ---------- 12. Tablas (vista de Decisiones) ---------- */
+table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    font-size: .95rem;
+}
+
+thead th,
+table tr:first-child th {
+    background: var(--verde-apagado);
+    color: var(--ocre);
+    font-family: var(--fuente-pixel);
+    letter-spacing: .6px;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--ocre);
+}
+
+td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even),
+table tr:nth-child(even) { background: rgba(255, 255, 255, .03); }
+
+table tr:hover { background: var(--panel-alto); }
+
+/* Formulario dentro de celda: sin tarjeta ni sombra */
+td form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+td form button {
+    margin: 2px 4px 2px 0;
+    padding: 5px 10px;
+    font-size: .8rem;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, .45);
+}
+
+/* ---------- 13. Aside / panel lateral (ejemplo de uso) ---------- */
+/* Uso: <aside class="aside"><h3>...</h3><p>...</p></aside> */
+aside,
+.aside {
+    margin: 20px 0;
+    padding: 16px 18px;
+    background: var(--verde-apagado);
+    border-left: 4px solid var(--ocre);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-pixel);
+}
+.aside h3 { margin-top: 0; }
+
+/* ---------- 14. Página legal (ejemplo de uso) ---------- */
+/* Uso: <section class="legal">...</section> */
+.legal {
+    margin: 24px 0;
+    padding: 22px 26px;
+    background: var(--panel);
+    border: 2px solid var(--marron-madera);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    font-size: .95rem;
+}
+.legal h2 {
+    margin-top: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--marron-madera);
+}
+.legal p { color: var(--crema); opacity: .92; }
+.legal a { color: var(--ocre); text-decoration: underline; }
+
+/* ---------- 15. Mensajes / avisos ---------- */
+.mensaje,
+body > p {
+    margin-bottom: 12px;
+}
+.mensaje {
+    padding: 10px 14px;
+    background: rgba(213, 163, 75, .12);
+    border-left: 3px solid var(--ocre);
+    border-radius: 3px;
+}
+
+/* ---------- 16. Accesibilidad ---------- */
+:focus-visible {
+    outline: 2px solid var(--ocre);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ---------- 17. Responsive ---------- */
+@media (max-width: 640px) {
+    body { padding: 20px 12px 48px; }
+    h1 { font-size: 1.5rem; }
+    form, body > div { padding: 14px; }
+    table { font-size: .85rem; }
+    thead th, td { padding: 8px 8px; }
+    body:has(table) { overflow-x: auto; }
+    img { width: 110px; height: 80px; }
+    nav, .nav { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- 18. Respeta preferencias de movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   19. Refuerzos para formularios de decisión y confirmaciones
+   ============================================================ */
+
+/* --- Formularios de alta/edición (php.txt) --- */
+/* Cada <p> dentro de un form actúa como grupo campo+label */
+form > p {
+    margin: 0 0 14px;
+}
+
+/* Los botones dentro de un form quedan alineados y con aire */
+form > button,
+form > input[type="submit"] {
+    margin-top: 6px;
+}
+
+/* Enlace de "Volver al listado" (fuera del form) */
+form + a,
+body > a {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--fuente-pixel);
+    letter-spacing: .5px;
+}
+
+/* --- Confirmación de borrado (2º HTML) --- */
+/* El <p> con la pregunta «¿Quieres eliminar…?» */
+body > form > p:first-of-type,
+form > p:first-child {
+    padding: 10px 14px;
+    background: rgba(132, 46, 53, .18);   /* burdeos translúcido */
+    border-left: 3px solid var(--burdeos);
+    border-radius: 3px;
+    font-size: 1.05rem;
+}
+
+/* El botón "Sí, eliminar" dentro del form de confirmación */
+form > button[type="submit"] {
+    background: var(--burdeos);
+    border-color: #b26c72;
+    color: #fff;
+}
+form > button[type="submit"]:hover {
+    background: var(--burdeos-claro);
+    border-color: var(--burdeos-claro);
+}
+
+/* El enlace "Cancelar" junto al botón de borrar */
+form > a {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 8px 14px;
+    border: 2px dashed var(--marron-madera);
+    border-radius: var(--radio);
+    color: var(--crema);
+    font-family: var(--fuente-pixel);
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease;
+}
+form > a:hover {
+    background: var(--verde-apagado);
+    border-color: var(--ocre);
+    color: var(--ocre);
+    text-decoration: none;
+}
+
+/* --- Página de resultado de operación (3er HTML) --- */
+/* El h1 del resultado ya hereda Pixelify Sans + ocre.
+   Solo reforzamos su separación del botón "Volver". */
+h1 + a.boton,
+h1 + .boton {
+    margin-top: 20px;
+}
+
+h1.exito {
+    border-bottom-color: #5c9e6a;
+    color: #9fd8a8;
+}
+h1.error {
+    border-bottom-color: var(--burdeos-claro);
+    color: #e88b92;
+}
